@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>UzMuzFilm | PremiumServices</title>
+<!-- ✅ Telegram WebApp SDK -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0e1117;
+  --bg2:#141820;
+  --card:#1a1f2e;
+  --card2:#1e2436;
+  --border:#252d3d;
+  --border2:#2e3850;
+  --text:#e8eaf0;
+  --muted:#6b7694;
+  --gold:#f5c518;
+  --purple:#7c6ff7;
+  --purple2:#9b8ff9;
+  --green:#22c55e;
+  --blue:#3b82f6;
+  --red:#ef4444;
+  --radius:14px;
+  --radius-sm:10px;
+}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  padding-bottom:env(safe-area-inset-bottom, 40px);
+  /* Telegram'ning safe area uchun */
+  padding-bottom:calc(40px + env(safe-area-inset-bottom));
+}
+
+/* ── HEADER ── */
+.header{
+  background:linear-gradient(180deg,#141a2e 0%,#0e1117 100%);
+  padding:28px 20px 24px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.avatar{
+  width:68px;height:68px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);
+  margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  box-shadow:0 0 24px #7c3aed50,0 4px 12px #0008;
+}
+.header-name{
+  font-size:22px;font-weight:800;
+  margin-bottom:4px;
+  color:#fff;
+}
+.header-name span{color:var(--purple2);}
+.header-desc{
+  font-size:13px;color:var(--muted);
+  margin-bottom:16px;
+}
+.badges{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:20px;
+  font-size:12px;font-weight:600;
+  border:1px solid transparent;
+}
+.badge-gold{background:#2a2000;border-color:#f5c51844;color:var(--gold);}
+.badge-purple{background:#1e1840;border-color:#7c6ff744;color:var(--purple2);}
+.badge-green{background:#0f2518;border-color:#22c55e44;color:var(--green);}
+
+/* ── SECTIONS ── */
+.main{padding:20px 14px 0;max-width:520px;margin:0 auto;}
+
+.sec-title{
+  display:flex;align-items:center;gap:8px;
+  font-size:15px;font-weight:700;
+  margin-bottom:12px;
+  color:var(--text);
+}
+
+/* ── STARS GRID ── */
+.stars-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:8px;margin-bottom:24px;
+}
+.star-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:14px 12px;
+  cursor:pointer;
+  transition:border-color .15s,box-shadow .15s,transform .1s;
+  -webkit-tap-highlight-color:transparent;
+}
+.star-card:active{transform:scale(0.97);}
+.star-card:hover{border-color:var(--border2);box-shadow:0 4px 16px #0005;}
+.star-card-top{
+  font-size:12px;color:var(--muted);
+  margin-bottom:6px;
+  display:flex;align-items:center;gap:5px;
+}
+.star-count{font-size:20px;font-weight:800;color:#fff;}
+.star-price{font-size:13px;color:var(--muted);margin-top:2px;}
+.star-price b{color:var(--text);font-weight:700;}
+
+/* ── PREMIUM ROWS ── */
+.premium-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.prem-row{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;
+  transition:border-color .15s,transform .1s;
+  -webkit-tap-highlight-color:transparent;
+}
+.prem-row:active{transform:scale(0.98);}
+.prem-row:hover{border-color:var(--border2);}
+.prem-row.popular{border-color:#7c6ff755;background:linear-gradient(90deg,#1a1840,#1e1f30);}
+.prem-left{display:flex;align-items:center;gap:10px;}
+.prem-icon{font-size:22px;}
+.prem-name{font-size:14px;font-weight:700;color:#fff;}
+.prem-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+.prem-right{display:flex;align-items:center;gap:8px;}
+.popular-badge{
+  background:#2a2060;border:1px solid #7c6ff755;
+  color:var(--purple2);font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:10px;
+}
+.prem-price{font-size:16px;font-weight:800;color:#fff;white-space:nowrap;}
+.prem-price small{font-size:11px;color:var(--muted);font-weight:400;}
+
+/* info-note */
+.info-note{
+  background:#1a1228;border:1px solid #ef444433;
+  border-radius:var(--radius-sm);
+  padding:10px 14px;
+  font-size:12px;color:#f87171;
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:24px;
+}
+
+/* ── ACCOUNT ── */
+.account-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:24px;
+  cursor:pointer;
+  transition:border-color .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.account-card:hover{border-color:var(--border2);}
+.account-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.account-name{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.account-price{font-size:18px;font-weight:800;color:var(--green);}
+.account-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:20px;padding:4px 10px;
+  font-size:11px;color:var(--muted);
+}
+.chip.green{border-color:#22c55e44;color:var(--green);background:#0f2518;}
+
+/* ── ADMIN BTN ── */
+.admin-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;
+  background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);
+  color:#fff;border:none;border-radius:var(--radius);
+  padding:15px;font-size:15px;font-weight:700;
+  cursor:pointer;text-decoration:none;
+  box-shadow:0 4px 20px #6040ff30;
+  transition:opacity .15s;margin-bottom:10px;
+  -webkit-tap-highlight-color:transparent;
+}
+.admin-btn:active{opacity:.8;}
+
+/* ═══════ MODAL ═══════ */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.82);z-index:200;
+  align-items:flex-end;justify-content:center;
+  backdrop-filter:blur(6px);
+}
+.modal-overlay.active{display:flex;}
+.modal{
+  background:#141820;
+  border:1px solid var(--border2);
+  border-radius:22px 22px 0 0;
+  width:100%;max-width:520px;
+  max-height:92vh;overflow-y:auto;
+  padding:0 18px calc(36px + env(safe-area-inset-bottom));
+  animation:up .22s ease;
+  /* iOS scroll bounce fix */
+  -webkit-overflow-scrolling:touch;
+}
+@keyframes up{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:12px auto 20px;}
+.modal-title{font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+
+.m-price-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.m-price-row{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:13px 14px;
+}
+.m-price-row.popular{border-color:#7c6ff755;}
+.m-price-label{font-size:14px;font-weight:600;}
+.m-price-label small{font-size:11px;color:var(--muted);display:block;margin-top:2px;}
+.m-price-val{font-size:16px;font-weight:800;color:var(--gold);}
+
+/* discount box */
+.m-discount{
+  background:#1a1200;border:1px solid #f5c51833;
+  border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:18px;
+}
+.m-discount-title{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:8px;}
+.m-discount-row{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;color:var(--muted);}
+.m-discount-row span:last-child{color:#6ee7b7;font-weight:700;}
+
+/* payment card */
+.pay-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:10px;}
+.pay-card{
+  background:linear-gradient(135deg,#1a1840 0%,#2a2060 50%,#1a1840 100%);
+  border:1px solid #4040a0;border-radius:14px;
+  padding:16px;margin-bottom:14px;position:relative;overflow:hidden;
+}
+.pay-card::after{content:'';position:absolute;top:-20px;right:-20px;width:90px;height:90px;border-radius:50%;background:#8060ff18;}
+.chip-rect{width:30px;height:22px;background:linear-gradient(135deg,#c8a020,#e8c040);border-radius:4px;margin-bottom:12px;}
+.pay-num{
+  font-size:16px;font-weight:700;letter-spacing:3px;color:#fff;
+  font-family:'Courier New',monospace;margin-bottom:10px;
+  flex:1;
+}
+.copy-btn{
+  background:#a78bfa22;border:1px solid #a78bfa55;color:var(--purple2);
+  border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;
+  cursor:pointer;margin-left:8px;transition:background .15s;
+  -webkit-tap-highlight-color:transparent;
+  flex-shrink:0;
+}
+.copy-btn:active{background:#a78bfa44;}
+.pay-footer{display:flex;justify-content:space-between;align-items:flex-end;}
+.pay-holder-lbl{font-size:9px;color:#8888aa;text-transform:uppercase;letter-spacing:1px;}
+.pay-holder-name{font-size:13px;font-weight:700;color:#fff;margin-top:2px;}
+.pay-bank{font-size:11px;color:var(--purple2);font-weight:600;}
+
+/* warn */
+.warn-red{background:#2a0a0a;border:1px solid #ef444455;border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px;}
+.warn-red-title{font-size:12px;font-weight:700;color:var(--red);display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+.warn-red-text{font-size:12px;color:#ffaaaa;line-height:1.6;}
+
+.m-admin-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:#fff;border:none;border-radius:var(--radius-sm);
+  padding:14px;font-size:14px;font-weight:700;
+  cursor:pointer;text-decoration:none;margin-bottom:8px;
+  -webkit-tap-highlight-color:transparent;
+}
+.m-close-btn{
+  width:100%;background:var(--card2);color:var(--muted);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:12px;font-size:13px;font-weight:600;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ── JUMA CHEGIRMASI (faqat juma kuni) ── */
+.friday-only{display:none;}
+.friday-only.show{display:block;}
+
+/* toast */
+.toast{
+  position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));
+  left:50%;transform:translateX(-50%) translateY(60px);
+  background:#1e2436;border:1px solid var(--purple);color:var(--text);
+  padding:10px 20px;border-radius:30px;font-size:13px;font-weight:600;
+  z-index:999;opacity:0;transition:opacity .25s,transform .25s;
+  pointer-events:none;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.divider{height:1px;background:var(--border);margin:4px 0 20px;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="avatar">🎬</div>
+  <div class="header-name">UzMuzFilm | <span>PremiumServices</span></div>
+  <div class="header-desc">Telegram Stars, Premium va O'zbek akkauntlar</div>
+  <div class="badges">
+    <span class="badge badge-gold">⭐ Stars sotiladi</span>
+    <span class="badge badge-purple">✦ Premium</span>
+    <span class="badge badge-green">✅ Ishonchli</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- STARS -->
+  <div class="sec-title">⭐ Stars narxlari</div>
+  <div class="stars-grid">
+    <div class="star-card" onclick="openModal('stars50')">
+      <div class="star-card-top">⭐ 50 ta</div>
+      <div class="star-count">11 500</div>
+      <div class="star-price">so'm</div>
+    </div>
+    <div class="star-card" onclick="openModal('stars100')">
+      <div class="star-card-top">⭐ 100 ta</div>
+      <div class="star-count">23 000</div>
+      <div class="star-price">so'm</div>
+    </div>
+    <div class="star-card" onclick="openModal('stars200')">
+      <div class="star-card-top">⭐ 200 ta</div>
+      <div class="star-count">44 000</div>
+      <div class="star-price">so'm</div>
+    </div>
+    <div class="star-card" onclick="openModal('starsmax')">
+      <div class="star-card-top">🏆 Maksimal</div>
+      <div class="star-count">1 000</div>
+      <div class="star-price">stars gacha</div>
+    </div>
+  </div>
+
+  <!-- PREMIUM -->
+  <div class="sec-title">✨ Telegram Premium narxlari</div>
+  <div class="premium-list">
+    <div class="prem-row" onclick="openModal('prem3')">
+      <div class="prem-left">
+        <div class="prem-icon">💎</div>
+        <div>
+          <div class="prem-name">3 oylik</div>
+          <div class="prem-sub">Gift link orqali</div>
+        </div>
+      </div>
+      <div class="prem-right">
+        <div class="prem-price">170 000 <small>so'm</small></div>
+      </div>
+    </div>
+    <div class="prem-row popular" onclick="openModal('prem6')">
+      <div class="prem-left">
+        <div class="prem-icon">💎</div>
+        <div>
+          <div class="prem-name">6 oylik <span class="popular-badge">Ommabop</span></div>
+          <div class="prem-sub">Gift link orqali</div>
+        </div>
+      </div>
+      <div class="prem-right">
+        <div class="prem-price">225 000 <small>so'm</small></div>
+      </div>
+    </div>
+    <div class="prem-row" onclick="openModal('prem12')">
+      <div class="prem-left">
+        <div class="prem-icon">💎</div>
+        <div>
+          <div class="prem-name">12 oylik</div>
+          <div class="prem-sub">Gift link orqali</div>
+        </div>
+      </div>
+      <div class="prem-right">
+        <div class="prem-price">395 000 <small>so'm</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-note">
+    ❗ Akkauntga kirmasdan xadiya sifatida link yuboriladi
+  </div>
+
+  <!-- ACCOUNT -->
+  <div class="sec-title">🇺🇿 O'zbek Telegram Akkount</div>
+  <div class="account-card" onclick="openModal('account')">
+    <div class="account-top">
+      <div class="account-name">📱 +998 Akkount</div>
+      <div class="account-price">15 000 so'm</div>
+    </div>
+    <div class="account-chips">
+      <span class="chip">Bez spam</span>
+      <span class="chip">2KF kodli</span>
+      <span class="chip green">✅ Jami: 30 ta bor</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ✅ Admin link: Telegram ichida openTelegramLink ishlatiladi -->
+  <button class="admin-btn" onclick="openAdmin()">
+    ✈️ Admin bilan bog'lanish — @eyes_chicco
+  </button>
+
+</div>
+
+<!-- ════════════ MODALS ════════════ -->
+
+<!-- STARS 50 -->
+<div class="modal-overlay" id="modal-stars50">
+<div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-title">⭐ 50 ta Stars</div>
+  <div class="m-price-rows">
+    <div class="m-price-row"><div class="m-price-label">⭐ 50 ta Stars</div><div class="m-price-val">11 500 so'm</div></div>
+  </div>
+  <div class="pay-label">💳 To'lov kartasi</div>
+  <div class="pay-card">
+    <div class="chip-rect"></div>
+    <div style="display:flex;align-items:center">
+      <div class="pay-num">5614 6818 1524 8145</div>
+      <button class="copy-btn" onclick="copyCard(event)">📋 Nusxa</button>
+    </div>
+    <div class="pay-footer">
+      <div><div class="pay-holder-lbl">Karta egasi</div><div class="pay-holder-name">Rozmatov Axadjon</div></div>
+      <div class="pay-bank">Uzcard</div>
+    </div>
+  </div>
+  <div class="warn-red">
+    <div class="warn-red-title">⚠️ Muhim ogohlantirish</div>
+    <div class="warn-red-text">❌ <b>Chek shart!</b> Soxta va kechiktirilgan cheklar admin tomonidan ko'rib chiqiladi.<br><br>📩 Chekni admin lichkasiga tashlang: <b>@eyes_chicco</b></div>
+  </div>
+  <button class="m-admin-btn" onclick="openAdmin()">✈️ Chekni adminga yuborish</button>
+  <button class="m-close-btn" onclick="closeAll()">✕ Yopish</button>
+</div>
+</div>
+
+<!-- STARS 100 -->
+<div class="modal-overlay" id="modal-stars100">
+<div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-title">⭐ 100 ta Stars</div>
+  <div class="m-price-rows">
+    <div class="m-price-row"><div class="m-price-label">⭐ 100 ta Stars</div><div class="m-price-val">23 000 so'm</div></div>
+  </div>
+  <div class="pay-label">💳 To'lov kartasi</div>
+  <div class="pay-card">
+    <div class="chip-rect"></div>
+    <div style="display:flex;align-items:center">
+      <div class="pay-num">5614 6818 1524 8145</div>
+      <button class="copy-btn" onclick="copyCard(event)">📋 Nusxa</button>
+    </div>
+    <div class="pay-footer">
+      <div><div class="pay-holder-lbl">Karta egasi</div><div class="pay-holder-name">Rozmatov Axadjon</div></div>
+      <div class="pay-bank">Uzcard</div>
+    </div>
+  </div>
+  <div class="warn-red">
+    <div class="warn-red-title">⚠️ Muhim ogohlantirish</div>
+    <div class="warn-red-text">❌ <b>Chek shart!</b> Soxta va kechiktirilgan cheklar admin tomonidan ko'rib chiqiladi.<br><br>📩 Chekni admin lichkasiga tashlang: <b>@eyes_chicco</b></div>
+  </div>
+  <button class="m-admin-btn" onclick="openAdmin()">✈️ Chekni adminga yuborish</button>
+  <button class="m-close-btn" onclick="closeAll()">✕ Yopish</button>
+</div>
+</div>
+
+<!-- STARS 200 -->
+<div class="modal-overlay" id="modal-stars200">
+<div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-title">⭐ 200 ta Stars</div>
+  <div class="m-price-rows">
+    <div class="m-price-row"><div class="m-price-label">⭐ 200 ta Stars</div><div class="m-price-val">44 000 so'm</div></div>
+  </div>
+  <div class="pay-label">💳 To'lov kartasi</div>
+  <div class="pay-card">
+    <div class="chip-rect"></div>
+    <div style="display:flex;align-items:center">
+      <div class="pay-num">5614 6818 1524 8145</div>
+      <button class="copy-btn" onclick="copyCard(event)">📋 Nusxa</button>
+    </div>
+    <div class="pay-footer">
+      <div><div class="pay-holder-lbl">Karta egasi</div><div class="pay-holder-name">Rozmatov Axadjon</div></div>
+      <div class="pay-bank">Uzcard</div>
+    </div>
+  </div>
+  <div class="warn-red">
+    <div class="warn-red-title">⚠️ Muhim ogohlantirish</div>
+    <div class="warn-red-text">❌ <b>Chek shart!</b> Soxta va kechiktirilgan cheklar admin tomonidan ko'rib chiqiladi.<br><br>📩 Chekni admin lichkasiga tashlang: <b>@eyes_chicco</b></div>
+  </div>
+  <button class="m-admin-btn" onclick="openAdmin()">✈️ Chekni adminga yuborish</button>
+  <button class="m-close-btn" onclick="closeAll()">✕ Yopish</button>
+</div>
+</div>
+
+<!-- STARS MAX -->
+<div class="modal-overlay" id="modal-starsmax">
+<div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-title">🏆 Maksimal Stars</div>
+  <div class="m-price-rows">
+    <div class="m-price-row"><div class="m-price-label">🏆 1 000 tagacha Stars<small>Narx miqdoriga qarab</small></div><div class="m-price-val" style="color:var(--purple2)">Admin orqali</div></div>
+  </div>
+  <div class="warn-red" style="background:#1a1228;border-color:#7c6ff755;">
+    <div class="warn-red-title" style="color:var(--purple2)">ℹ️ Eslatma</div>
+    <div class="warn-red-text" style="color:#c4b8fa;">Katta miqdor uchun admin bilan to'g'ridan-to'g'ri bog'laning</div>
+  </div>
+  <button class="m-admin-btn" onclick="openAdmin()">✈️ Admin: @eyes_chicco</button>
+  <button class="m-close-btn" onclick="closeAll()">✕ Yopish</button>
+</div>
+</div>
+
+<!-- PREMIUM 3 -->
+<div class="modal-overlay" id="modal-prem3">
+<div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-title">💎 3 oylik Premium</div>
+  <div class="m-price-rows">
+    <div class="m-price-row"><div class="m-price-label">🗓 3 oylik<small>Gift link orqali</small></div><div class="m-price-val">170 000 so'm</div></div>
+  </div>
+  <!-- Faqat juma kuni ko'rinadi -->
+  <div class="m-discount friday-only" id="fd-prem3">
+    <div class="m-discount-title">🎁 Juma chegirmasi</div>
+    <div class="m-discount-row"><span>✨ 3 oylik Premium</span><span>155 000 so'm</span></div>
+  </div>
+  <div class="pay-label">💳 To'lov kartasi</div>
+  <div class="pay-card">
+    <div class="chip-rect"></div>
+    <div style="display:flex;align-items:center">
+      <div class="pay-num">5614 6818 1524 8145</div>
+      <button class="copy-btn" onclick="copyCard(event)">📋 Nusxa</button>
+    </div>
+    <div class="pay-footer">
+      <div><div class="pay-holder-lbl">Karta egasi</div><div class="pay-holder-name">Rozmatov Axadjon</div></div>
+      <div class="pay-bank">Uzcard</div>
+    </div>
+  </div>
+  <div class="warn-red">
+    <div class="warn-red-title">⚠️ Muhim ogohlantirish</div>
+    <div class="warn-red-text">❌ <b>Chek shart!</b> Soxta va kechiktirilgan cheklar admin tomonidan ko'rib chiqiladi.<br><br>📩 Chekni admin lichkasiga tashlang: <b>@eyes_chicco</b></div>
+  </div>
+  <button class="m-admin-btn" onclick="openAdmin()">✈️ Chekni adminga yuborish</button>
+  <button class="m-close-btn" onclick="closeAll()">✕ Yopish</button>
+</div>
+</div>
+
+<!-- PREMIUM 6 -->
+<div class="modal-overlay" id="modal-prem6">
+<div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-title">💎 6 oylik Premium</div>
+  <div class="m-price-rows">
+    <div class="m-price-row popular"><div class="m-price-label">🗓 6 oylik <span class="popular-badge">Ommabop</span><small>Gift link orqali</small></div><div class="m-price-val">225 000 so'm</div></div>
+  </div>
+  <div class="m-discount friday-only" id="fd-prem6">
+    <div class="m-discount-title">🎁 Juma chegirmasi</div>
+    <div class="m-discount-row"><span>✨ 6 oylik Premium</span><span>205 000 so'm</span></div>
+  </div>
+  <div class="pay-label">💳 To'lov kartasi</div>
+  <div class="pay-card">
+    <div class="chip-rect"></div>
+    <div style="display:flex;align-items:center">
+      <div class="pay-num">5614 6818 1524 8145</div>
+      <button class="copy-btn" onclick="copyCard(event)">📋 Nusxa</button>
+    </div>
+    <div class="pay-footer">
+      <div><div class="pay-holder-lbl">Karta egasi</div><div class="pay-holder-name">Rozmatov Axadjon</div></div>
+      <div class="pay-bank">Uzcard</div>
+    </div>
+  </div>
+  <div class="warn-red">
+    <div class="warn-red-title">⚠️ Muhim ogohlantirish</div>
+    <div class="warn-red-text">❌ <b>Chek shart!</b> Soxta va kechiktirilgan cheklar admin tomonidan ko'rib chiqiladi.<br><br>📩 Chekni admin lichkasiga tashlang: <b>@eyes_chicco</b></div>
+  </div>
+  <button class="m-admin-btn" onclick="openAdmin()">✈️ Chekni adminga yuborish</button>
+  <button class="m-close-btn" onclick="closeAll()">✕ Yopish</button>
+</div>
+</div>
+
+<!-- PREMIUM 12 -->
+<div class="modal-overlay" id="modal-prem12">
+<div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-title">💎 12 oylik Premium</div>
+  <div class="m-price-rows">
+    <div class="m-price-row"><div class="m-price-label">🗓 12 oylik<small>Gift link orqali</small></div><div class="m-price-val">395 000 so'm</div></div>
+  </div>
+  <div class="m-discount friday-only" id="fd-prem12">
+    <div class="m-discount-title">🎁 Juma chegirmasi</div>
+    <div class="m-discount-row"><span>✨ 12 oylik Premium</span><span>375 000 so'm</span></div>
+  </div>
+  <div class="pay-label">💳 To'lov kartasi</div>
+  <div class="pay-card">
+    <div class="chip-rect"></div>
+    <div style="display:flex;align-items:center">
+      <div class="pay-num">5614 6818 1524 8145</div>
+      <button class="copy-btn" onclick="copyCard(event)">📋 Nusxa</button>
+    </div>
+    <div class="pay-footer">
+      <div><div class="pay-holder-lbl">Karta egasi</div><div class="pay-holder-name">Rozmatov Axadjon</div></div>
+      <div class="pay-bank">Uzcard</div>
+    </div>
+  </div>
+  <div class="warn-red">
+    <div class="warn-red-title">⚠️ Muhim ogohlantirish</div>
+    <div class="warn-red-text">❌ <b>Chek shart!</b> Soxta va kechiktirilgan cheklar admin tomonidan ko'rib chiqiladi.<br><br>📩 Chekni admin lichkasiga tashlang: <b>@eyes_chicco</b></div>
+  </div>
+  <button class="m-admin-btn" onclick="openAdmin()">✈️ Chekni adminga yuborish</button>
+  <button class="m-close-btn" onclick="closeAll()">✕ Yopish</button>
+</div>
+</div>
+
+<!-- ACCOUNT -->
+<div class="modal-overlay" id="modal-account">
+<div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-title">🇺🇿 O'zbek Akkount</div>
+  <div class="m-price-rows">
+    <div class="m-price-row"><div class="m-price-label">📱 +998 Akkount<small>Bez spam · 2KF kodli</small></div><div class="m-price-val" style="color:var(--green)">15 000 so'm</div></div>
+    <div class="m-price-row"><div class="m-price-label">📦 Omborda<small>Mavjud soni</small></div><div class="m-price-val" style="color:var(--green)">30 ta ✅</div></div>
+  </div>
+  <div class="pay-label">💳 To'lov kartasi</div>
+  <div class="pay-card">
+    <div class="chip-rect"></div>
+    <div style="display:flex;align-items:center">
+      <div class="pay-num">5614 6818 1524 8145</div>
+      <button class="copy-btn" onclick="copyCard(event)">📋 Nusxa</button>
+    </div>
+    <div class="pay-footer">
+      <div><div class="pay-holder-lbl">Karta egasi</div><div class="pay-holder-name">Rozmatov Axadjon</div></div>
+      <div class="pay-bank">Uzcard</div>
+    </div>
+  </div>
+  <div class="warn-red">
+    <div class="warn-red-title">⚠️ Muhim ogohlantirish</div>
+    <div class="warn-red-text">❌ <b>Chek shart!</b> Soxta va kechiktirilgan cheklar admin tomonidan ko'rib chiqiladi.<br><br>📩 Chekni admin lichkasiga tashlang: <b>@eyes_chicco</b></div>
+  </div>
+  <button class="m-admin-btn" onclick="openAdmin()">✈️ Chekni adminga yuborish</button>
+  <button class="m-close-btn" onclick="closeAll()">✕ Yopish</button>
+</div>
+</div>
+
+<div class="toast" id="toast">📋 Karta raqami nusxalandi!</div>
+
+<script>
+// ═══════════════════════════════════════
+// ✅ TELEGRAM WEBAPP INITIALIZATION
+// ═══════════════════════════════════════
+const twa = window.Telegram && window.Telegram.WebApp;
+if (twa) {
+  twa.ready();
+  twa.expand();
+  // Telegram dark/light tema ranglarini qo'llash
+  twa.setHeaderColor('#0e1117');
+  twa.setBackgroundColor('#0e1117');
+}
+
+// ═══════════════════════════════════════
+// ✅ ADMIN LINK — Telegram ichida to'g'ri ochiladi
+// ═══════════════════════════════════════
+function openAdmin() {
+  const url = 'https://t.me/eyes_chicco';
+  if (twa) {
+    twa.openTelegramLink(url);
+  } else {
+    window.open(url, '_blank');
+  }
+}
+
+// ═══════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════
+function openModal(id) {
+  document.getElementById('modal-' + id).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeAll() {
+  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) closeAll(); });
+});
+
+// ═══════════════════════════════════════
+// ✅ KARTA NUSXALASH — to'g'ri raqam
+// ═══════════════════════════════════════
+const CARD_NUMBER = '5614681815248145'; // bo'shliqlarsiz to'g'ri raqam
+
+function copyCard(e) {
+  // Modalni yopib yubormasligi uchun
+  if (e) e.stopPropagation();
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(CARD_NUMBER).then(showToast).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+}
+
+function fallbackCopy() {
+  const el = document.createElement('textarea');
+  el.value = CARD_NUMBER;
+  el.style.position = 'fixed';
+  el.style.opacity = '0';
+  document.body.appendChild(el);
+  el.focus();
+  el.select();
+  try { document.execCommand('copy'); showToast(); } catch(err) {}
+  document.body.removeChild(el);
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════════
+// ✅ JUMA CHEGIRMASI — faqat juma kuni
+// ═══════════════════════════════════════
+const today = new Date().getDay(); // 0=yak, 1=du, 5=juma, 6=shan
+if (today === 5) {
+  document.querySelectorAll('.friday-only').forEach(el => el.classList.add('show'));
+}
+</script>
+</body>
+</html>
